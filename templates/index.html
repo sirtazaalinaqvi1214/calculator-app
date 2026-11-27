@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="calc">
+    <section class="screen" aria-label="Display">
+      <div id="expression" class="expression">0</div>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="keys" id="keys">
+      <button class="clear" data-action="clear">C</button>
+      <button class="fn" data-action="back" aria-label="Backspace">⌫</button>
+      <button class="fn" data-insert="(">(</button>
+      <button class="fn" data-insert=")">)</button>
+
+      <button class="fn" data-insert="sqrt(" aria-label="Square root">√</button>
+      <button class="fn" data-insert="^" aria-label="Power">^</button>
+      <button class="fn" data-insert="π" aria-label="Pi">π</button>
+      <button class="op" data-insert="÷" aria-label="Divide">÷</button>
+
+      <button data-insert="7">7</button>
+      <button data-insert="8">8</button>
+      <button data-insert="9">9</button>
+      <button class="op" data-insert="×" aria-label="Multiply">×</button>
+
+      <button data-insert="4">4</button>
+      <button data-insert="5">5</button>
+      <button data-insert="6">6</button>
+      <button class="op" data-insert="−" aria-label="Subtract">−</button>
+
+      <button data-insert="1">1</button>
+      <button data-insert="2">2</button>
+      <button data-insert="3">3</button>
+      <button class="op" data-insert="+">+</button>
+
+      <button class="wide" data-insert="0">0</button>
+      <button data-insert=".">.</button>
+      <button class="eq" data-action="equals" aria-label="Equals">=</button>
+    </div>
+
+    <section class="history" aria-label="History">
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="clear-history" class="link" type="button">Clear history</button>
+      </div>
+      <ul id="history"></ul>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
